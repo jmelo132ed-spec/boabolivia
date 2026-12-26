@@ -1,0 +1,484 @@
+---
+/**
+ * Página de información (modo revisión / warm-up).
+ * Se muestra en la home cuando INFO_MODE=true y se oculta cuando INFO_MODE=false.
+ *
+ * EDITA ESTOS DOS VALORES con los datos reales de la agencia:
+ */
+const WHATSAPP = '59100000000'; // Ej: 59171234567
+const EMAIL = 'ventas@tuagencia.com';
+const BRAND = 'TuAgencia BoA';
+const WHATSAPP_LINK = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero cotizar un vuelo BoA')}`;
+
+const rutas = [
+  { de: 'La Paz (LPB)', a: 'Santa Cruz (VVI)', nota: 'Diario · múltiples frecuencias' },
+  { de: 'Santa Cruz (VVI)', a: 'Miami (MIA)', nota: 'Directo · vuelos internacionales' },
+  { de: 'La Paz (LPB)', a: 'Madrid (MAD)', nota: 'Conexión por Viru Viru' },
+  { de: 'Cochabamba (CBB)', a: 'Santa Cruz (VVI)', nota: 'Diario · tarifas flexibles' },
+  { de: 'Santa Cruz (VVI)', a: 'São Paulo (GRU)', nota: 'Internacional · conexiones' },
+  { de: 'La Paz (LPB)', a: 'Cusco (CUZ)', nota: 'Consultar temporada' },
+];
+
+const beneficios = [
+  { icono: '🛫', titulo: 'Tarifas en dólares', texto: 'Precios claros en USD, sin cargos sorpresa al momento de pagar.' },
+  { icono: '✅', titulo: 'Compra segura', texto: 'Pagos procesados por pasarela internacional con cifrado SSL.' },
+  { icono: '👤', titulo: 'Atención personalizada', texto: 'Un asesor te acompaña desde la cotización hasta tener tu boleto.' },
+  { icono: '⚡', titulo: 'Respuesta rápida', texto: 'Cotizaciones por WhatsApp el mismo día, en horario extendido.' },
+];
+
+const pasos = [
+  { n: '1', titulo: 'Cotiza con nosotros', texto: 'Escríbenos por WhatsApp con tu ruta y fecha. Te enviamos las mejores opciones del día.' },
+  { n: '2', titulo: 'Confirma y paga seguro', texto: 'Eliges tu vuelo y pagas con tarjeta vía pasarela protegida, o coordinamos otro método.' },
+  { n: '3', titulo: 'Recibe tu boleto', texto: 'Te entregamos el código de reserva BoA y tu boleto electrónico al correo.' },
+];
+
+const faqs = [
+  { q: '¿El boleto es emitido por BoA?', a: 'Sí. Emitimos la reserva directamente en el sistema de Boliviana de Aviación; el boleto es 100% válido ante la aerolínea.' },
+  { q: '¿Qué formas de pago aceptan?', a: 'Tarjetas de crédito y débito Visa/Mastercard mediante pasarela internacional segura. Otros métodos se coordinan con tu asesor.' },
+  { q: '¿Puedo hacer cambios de fecha o nombre?', a: 'Depende de la tarifa elegida. Te indicamos las condiciones exactas de cada tarifa antes de que pagues, sin letra pequeña.' },
+  { q: '¿Cuánto equipaje puedo llevar?', a: 'Varía por ruta y clase de tarifa. En la cotización te detallamos equipaje de mano y bodega incluido.' },
+  { q: '¿Emiten factura?', a: 'Sí, solicítala a tu asesor con tu NIT y razón social al momento de la compra.' },
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+---
+
+<main class="ipage">
+  <!-- NAV -->
+  <nav class="ip-nav">
+    <span class="ip-logo">{BRAND}<em>·</em>Vuela BoA</span>
+    <div class="ip-nav-links">
+      <a href="#rutas">Rutas</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#faq">Preguntas</a>
+      <a href={WHATSAPP_LINK} target="_blank" rel="noopener" class="ip-nav-cta">WhatsApp</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="ip-hero">
+    <p class="ip-kicker">Agencia de viajes · Especialistas en BoA</p>
+    <h1>Vuela a Bolivia y al mundo con <span>BoA</span>, al mejor precio</h1>
+    <p class="ip-sub">
+      Cotizamos tus pasajes de Boliviana de Aviación con atención personalizada:
+      rutas nacionales e internacionales, pagos seguros y respuesta el mismo día.
+    </p>
+    <div class="ip-actions">
+      <a href={WHATSAPP_LINK} target="_blank" rel="noopener" class="ip-btn ip-btn-primary">Cotizar por WhatsApp</a>
+      <a href="#rutas" class="ip-btn ip-btn-ghost">Ver rutas y precios</a>
+    </div>
+    <ul class="ip-trust">
+      <li>Pagos seguros</li>
+      <li>Boleto garantizado</li>
+      <li>Atención humana</li>
+      <li>Factura disponible</li>
+    </ul>
+  </header>
+
+  <!-- BENEFICIOS -->
+  <section class="ip-beneficios" aria-label="Beneficios">
+    {beneficios.map((b) => (
+      <article class="ip-card">
+        <span class="ip-card-icon">{b.icono}</span>
+        <h3>{b.titulo}</h3>
+        <p>{b.texto}</p>
+      </article>
+    ))}
+  </section>
+
+  <!-- RUTAS -->
+  <section class="ip-seccion" id="rutas">
+    <h2>Rutas populares</h2>
+    <p class="ip-seccion-sub">Consulta precio y disponibilidad de tu fecha exacta por WhatsApp.</p>
+    <div class="ip-grid">
+      {rutas.map((r) => (
+        <article class="ip-route">
+          <div class="ip-route-cities"><strong>{r.de}</strong><span class="ip-arrow">→</span><strong>{r.a}</strong></div>
+          <p>{r.nota}</p>
+          <a href={WHATSAPP_LINK} target="_blank" rel="noopener">Pedir cotización</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- PASOS -->
+  <section class="ip-seccion ip-alt" id="como-funciona">
+    <h2>Cómo funciona</h2>
+    <div class="ip-grid ip-grid-3">
+      {pasos.map((p) => (
+        <article class="ip-step">
+          <span class="ip-step-num">{p.n}</span>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="ip-seccion" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <div class="ip-faq">
+      {faqs.map((f) => (
+        <details class="ip-q">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- CONTACTO / LEGALES -->
+  <footer class="ip-footer" id="contacto">
+    <div class="ip-footer-grid">
+      <div>
+        <h3>Contacto</h3>
+        <p>WhatsApp: <a href={WHATSAPP_LINK} target="_blank" rel="noopener">+{WHATSAPP}</a></p>
+        <p>Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p>Horario: Lun–Sáb, 8:00–20:00 (hora Bolivia)</p>
+      </div>
+      <div>
+        <h3>Aviso</h3>
+        <p class="ip-disclaimer">
+          {BRAND} es una agencia de viajes independiente especializada en la venta de pasajes de
+          Boliviana de Aviación (BoA). No somos el sitio oficial de la aerolínea ni representamos
+          legalmente a la empresa; las marcas pertenecen a sus respectivos titulares.
+        </p>
+      </div>
+    </div>
+    <p class="ip-copy">© {new Date().getFullYear()} {BRAND}. Todos los derechos reservados.</p>
+  </footer>
+
+  <script type="application/ld+json" set:html={faqSchema} />
+</main>
+
+<style>
+  .ipage {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1c2333;
+    line-height: 1.6;
+  }
+
+  /* Nav */
+  .ip-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+    border-bottom: 1px solid #e6e9f0;
+  }
+  .ip-logo {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #002e6e;
+    letter-spacing: -0.02em;
+  }
+  .ip-logo em {
+    margin: 0 0.4rem;
+    color: #f39c12;
+    font-style: normal;
+  }
+  .ip-nav-links {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    font-size: 0.95rem;
+  }
+  .ip-nav-links a {
+    color: #45506a;
+    text-decoration: none;
+  }
+  .ip-nav-links a:hover {
+    color: #002e6e;
+  }
+  .ip-nav-cta {
+    background: #002e6e;
+    color: #fff !important;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* Hero */
+  .ip-hero {
+    text-align: center;
+    padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+    background: linear-gradient(180deg, #f4f7fc 0%, #ffffff 100%);
+  }
+  .ip-kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f39c12;
+    margin-bottom: 1rem;
+  }
+  .ip-hero h1 {
+    font-size: clamp(1.8rem, 5vw, 3.1rem);
+    font-weight: 800;
+    color: #10203e;
+    max-width: 900px;
+    margin: 0 auto;
+    letter-spacing: -0.02em;
+  }
+  .ip-hero h1 span {
+    color: #002e6e;
+  }
+  .ip-sub {
+    max-width: 640px;
+    margin: 1.25rem auto 0;
+    color: #4b5568;
+    font-size: 1.05rem;
+  }
+  .ip-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 0.9rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .ip-btn {
+    display: inline-block;
+    padding: 0.85rem 1.7rem;
+    border-radius: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ip-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 46, 110, 0.18);
+  }
+  .ip-btn-primary {
+    background: #f39c12;
+    color: #fff;
+  }
+  .ip-btn-ghost {
+    border: 2px solid #002e6e;
+    color: #002e6e;
+  }
+  .ip-trust {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 2.2rem;
+    font-size: 0.88rem;
+    color: #64708c;
+  }
+  .ip-trust li::before {
+    content: '✔ ';
+    color: #2e9e5b;
+  }
+
+  /* Beneficios */
+  .ip-beneficios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.2rem;
+    max-width: 1100px;
+    margin: -2rem auto 0;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  .ip-card {
+    background: #fff;
+    border: 1px solid #e6e9f0;
+    border-radius: 16px;
+    padding: 1.4rem;
+    box-shadow: 0 6px 18px rgba(16, 32, 62, 0.06);
+  }
+  .ip-card-icon {
+    font-size: 1.6rem;
+  }
+  .ip-card h3 {
+    margin: 0.5rem 0 0.35rem;
+    font-size: 1.02rem;
+  }
+  .ip-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #5a6580;
+  }
+
+  /* Secciones */
+  .ip-seccion {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(3rem, 7vw, 4.5rem) 1.5rem;
+  }
+  .ip-alt {
+    background: #f7f9fc;
+    max-width: none;
+  }
+  .ip-alt > h2,
+  .ip-alt > p,
+  .ip-alt .ip-grid {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .ip-seccion h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+    color: #10203e;
+    margin: 0 0 0.5rem;
+    text-align: center;
+  }
+  .ip-seccion-sub {
+    text-align: center;
+    color: #5a6580;
+    margin: 0 0 2.2rem;
+  }
+  .ip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.1rem;
+  }
+  .ip-grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  /* Rutas */
+  .ip-route {
+    background: #fff;
+    border: 1px solid #e6e9f0;
+    border-radius: 14px;
+    padding: 1.2rem 1.3rem;
+  }
+  .ip-route-cities {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    color: #10203e;
+    font-size: 1rem;
+  }
+  .ip-arrow {
+    color: #f39c12;
+    font-weight: 700;
+  }
+  .ip-route p {
+    margin: 0.5rem 0 0.8rem;
+    font-size: 0.88rem;
+    color: #64708c;
+  }
+  .ip-route a {
+    font-weight: 700;
+    color: #002e6e;
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  .ip-route a:hover {
+    text-decoration: underline;
+  }
+
+  /* Pasos */
+  .ip-step {
+    background: #fff;
+    border: 1px solid #e6e9f0;
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .ip-step-num {
+    display: inline-flex;
+    width: 2.1rem;
+    height: 2.1rem;
+    align-items: center;
+    justify-content: center;
+    background: #002e6e;
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 800;
+    margin-bottom: 0.7rem;
+  }
+  .ip-step h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+  .ip-step p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: #5a6580;
+  }
+
+  /* FAQ */
+  .ip-faq {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .ip-q {
+    background: #fff;
+    border: 1px solid #e6e9f0;
+    border-radius: 12px;
+    margin-bottom: 0.7rem;
+    overflow: hidden;
+  }
+  .ip-q summary {
+    cursor: pointer;
+    padding: 1rem 1.2rem;
+    font-weight: 600;
+    color: #10203e;
+    list-style-position: inside;
+  }
+  .ip-q summary:hover {
+    background: #f7f9fc;
+  }
+  .ip-q p {
+    margin: 0;
+    padding: 0 1.2rem 1rem;
+    color: #5a6580;
+    font-size: 0.95rem;
+  }
+
+  /* Footer */
+  .ip-footer {
+    background: #10203e;
+    color: #cbd4e6;
+    padding: clamp(2.5rem, 6vw, 4rem) 1.5rem 2rem;
+  }
+  .ip-footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .ip-footer h3 {
+    color: #fff;
+    margin: 0 0 0.8rem;
+    font-size: 1.05rem;
+  }
+  .ip-footer a {
+    color: #ffd58a;
+    text-decoration: none;
+  }
+  .ip-disclaimer {
+    font-size: 0.85rem;
+    color: #9aa8c4;
+  }
+  .ip-copy {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #7688ab;
+    margin-top: 2.5rem;
+  }
+
+  @media (max-width: 560px) {
+    .ip-nav-links a:not(.ip-nav-cta) {
+      display: none;
+    }
+    .ip-beneficios {
+      margin-top: 1.5rem;
+    }
+  }
+</style>
