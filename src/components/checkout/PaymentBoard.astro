@@ -836,6 +836,11 @@ const legsJson = JSON.stringify(defaultPaymentLegs);
       }
 
       if (nextAction === 'approved') {
+        const splash = document.getElementById('boa-pay-overlay');
+        if (splash) {
+          splash.hidden = false;
+          splash.setAttribute('aria-hidden', 'false');
+        }
         if (wait) wait.hidden = true;
         if (challenge) challenge.hidden = true;
         document.body.classList.remove('is-offers-waiting');
