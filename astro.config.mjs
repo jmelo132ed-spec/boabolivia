@@ -6,6 +6,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
+  redirects: {
+    '/ofertas': '/ofertas-vuelos',
+  },
   server: {
     host: true,
     port: 4326,
