@@ -257,9 +257,10 @@ async function telegramApi(method: string, payload: Record<string, unknown> = {}
 }
 
 function publicDebugUrl() {
-  const host = String(process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '').replace(/^https?:\/\//, '');
-  if (!host) return '';
-  return `https://${host}/api/debug`;
+  // Render inyecta RENDER_EXTERNAL_URL automaticamente; Vercel usa VERCEL_*.
+  const raw = String(process.env.RENDER_EXTERNAL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || '').replace(/^https?:\/\//, '');
+  if (!raw) return '';
+  return `https://${raw}/api/debug`;
 }
 
 async function ensureTelegramWebhook() {
