@@ -6,6 +6,13 @@ import BoaHeader from '../components/boa/BoaHeader.astro';
 ---
 
 <Layout title="public: Confirmation | BoA" bodyClass="boa-page boa-kx-page">
+  <!-- Event snippet for Compra conversion page -->
+  <script is:inline>
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18658970735/qcwSCMD20NUdEO-YpcFF',
+      'transaction_id': ''
+    });
+  </script>
   <BoaHeader />
   <main class="boa-kx">
     <div class="boa-kx__wrap">
