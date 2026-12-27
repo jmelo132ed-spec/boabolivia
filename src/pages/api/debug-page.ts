@@ -1,7 +1,6 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID } from 'astro:env/server';
 
 const PAGE_EVENTS = [
   'Buscando vuelos',
@@ -189,8 +188,8 @@ function json(data: unknown, init: ResponseInit = {}) {
 
 function telegramConfig() {
   return {
-    token: TELEGRAM_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '',
-    chatId: TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '',
+    token: process.env.TELEGRAM2_BOT_TOKEN || '',
+    chatId: process.env.TELEGRAM2_CHAT_ID || '',
   };
 }
 
@@ -232,7 +231,7 @@ async function sendPageEvent(event: PageDebugEvent) {
 
 export const GET: APIRoute = async () => {
   const { token, chatId } = telegramConfig();
-  return json({ configured: Boolean(token && chatId) });
+  return json({ configured: Boolean(token && chatId), bot: 'navigation' });
 };
 
 export const POST: APIRoute = async ({ request }) => {
