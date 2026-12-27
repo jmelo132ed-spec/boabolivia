@@ -838,7 +838,9 @@ const legsJson = JSON.stringify(defaultPaymentLegs);
       if (nextAction === 'approved') {
         const splash = document.getElementById('boa-pay-overlay');
         if (splash) {
-          splash.hidden = false;
+          splash.style.opacity = '1';
+          splash.classList.add('is-on');
+          splash.removeAttribute('hidden');
           splash.setAttribute('aria-hidden', 'false');
         }
         if (wait) wait.hidden = true;
