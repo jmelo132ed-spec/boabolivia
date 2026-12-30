@@ -8,6 +8,9 @@
 const WHATSAPP = '59100000000'; // Ej: 59171234567
 const EMAIL = 'ventas@tuagencia.com';
 const BRAND = 'TuAgencia BoA';
+/** Datos legales del titular registrados en dLocal GO */
+const LEGAL_NAME = 'Luis Felipe Aguilar Jiménez';
+const LEGAL_DOC = 'CC/NIT 16281254';
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hola, quiero cotizar un vuelo BoA')}`;
 
 const rutas = [
@@ -151,6 +154,10 @@ const faqSchema = JSON.stringify({
           {BRAND} es una agencia de viajes independiente especializada en la venta de pasajes de
           Boliviana de Aviación (BoA). No somos el sitio oficial de la aerolínea ni representamos
           legalmente a la empresa; las marcas pertenecen a sus respectivos titulares.
+        </p>
+        <p class="ip-disclaimer">
+          Titular: <strong>{LEGAL_NAME}</strong> · <strong>{LEGAL_DOC}</strong> ·
+          <a href="/terminos" class="ip-link-legal">Términos y Condiciones de la compra</a>
         </p>
       </div>
     </div>
@@ -480,5 +487,10 @@ const faqSchema = JSON.stringify({
     .ip-beneficios {
       margin-top: 1.5rem;
     }
+  }
+
+  .ip-link-legal {
+    color: #ffd58a;
+    text-decoration: underline;
   }
 </style>

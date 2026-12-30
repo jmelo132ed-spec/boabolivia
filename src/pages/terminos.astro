@@ -1,0 +1,140 @@
+---
+export const prerender = true;
+
+import Layout from '../layouts/Layout.astro';
+
+const LEGAL_NAME = 'Luis Felipe Aguilar Jiménez';
+const LEGAL_DOC = 'CC/NIT 16281254';
+const BRAND = 'TuAgencia BoA';
+const WHATSAPP = '59100000000';
+const EMAIL = 'ventas@tuagencia.com';
+const WHATSAPP_LINK = `https://wa.me/${WHATSAPP}`;
+---
+
+<Layout title={`Terminos y Condiciones | ${BRAND}`} description="Terminos y condiciones de compra de pasajes aereos.">
+  <main class="tc">
+    <h1>Terminos y Condiciones de la Compra</h1>
+    <p class="tc-updated">Ultima actualizacion: diciembre de 2026</p>
+
+    <section>
+      <h2>1. Datos legales del titular</h2>
+      <p>
+        <strong>{BRAND}</strong> es una marca comercial operada por <strong>{LEGAL_NAME}</strong>,
+        identificado con documento <strong>{LEGAL_DOC}</strong>, en adelante "la Agencia". Estos
+        datos corresponden a la inscripci&oacute;n de la Agencia en la plataforma de pagos dLocal GO.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Objeto del servicio</h2>
+      <p>
+        La Agencia commercializa pasajes a&eacute;reos de Boliviana de Aviaci&oacute;n (BoA) en calidad
+        de agencia de viajes independiente. La Agencia no es titular de las marcas de la
+        aerol&iacute;nea y act&uacute;a como intermediaria en la emisi&oacute;n de boletos.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Precios y moneda</h2>
+      <p>
+        Los precios se expresan en d&oacute;lares estadounidenses (USD) e incluyen las tarifas
+        informadas por la aerol&iacute;nea. Impuestos de aeropuerto, tasas y cargos por servicios
+        adicionales (equipaje, asientos, cambios) se informan de forma expl&iacute;cita antes de
+        confirmar la compra.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Proceso de compra</h2>
+      <ol>
+        <li>El cliente solicita una cotizaci&oacute;n por WhatsApp o mediante el buscador en l&iacute;nea.</li>
+        <li>La Agencia env&aacute; las opciones de vuelo disponibles con su precio final.</li>
+        <li>El cliente confirma la opci&oacute;n elegida y realiza el pago.</li>
+        <li>La Agencia emite el boleto y remite el c&oacute;digo de reserva y boleto electr&oacute;nico al correo del cliente.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>5. Medios de pago</h2>
+      <p>
+        Los pagos con tarjeta de cr&eacute;dito o d&eacute;bito se procesan de forma segura a trav&eacute;s
+        de la plataforma <strong>dLocal GO</strong>. La Agencia no almacena datos completos de tarjetas
+        de cr&eacute;dito: la informaci&oacute;n de pago es tratada exclusivamente por el procesador conforme
+        a sus pol&iacute;ticas de seguridad.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Cambios, cancelaciones y reembolsos</h2>
+      <p>
+        Las condiciones de cambio, cancelaci&oacute;n y reembolso dependen de la tarifa contratada con
+        la aerol&iacute;nea y se comunican al cliente antes del pago. Las multas o diferencias tarifarias
+        que aplique la aerol&iacute;nea corren por cuenta del cliente. Los reembolsos aprobados se
+        efect&uacute;an por el mismo medio de pago utilizado en la compra.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Responsabilidades</h2>
+      <p>
+        La Agencia se responsabiliza por la correcta emisi&oacute;n del boleto conforme a lo confirmado
+        por el cliente. No se responsabiliza por decisions de la aerol&iacute;nea ajenas a la Agencia
+        (demoras, cancelaciones operativas, cambios de horario), ni por documentaci&oacute;n de viaje
+        incompleta del pasajero (pasaporte, visas, vacunas exigidas).
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Tratamiento de datos personales</h2>
+      <p>
+        Los datos suministrados (nombre, documento, contacto) se utilizan &uacute;nicamente para
+        gestionar la compra, emitir el boleto y mantener comunicaci&oacute;n con el cliente sobre su
+        reserva. No se ceden a terceros salvo lo necesario para la emisi&oacute;n del boleto y el
+        procesamiento del pago.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Contacto</h2>
+      <p>
+        WhatsApp: <a href={WHATSAPP_LINK}>+{WHATSAPP}</a><br/>
+        Email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br/>
+        Horario: Lunes a Sabado, 8:00 a 20:00 (hora Bolivia)
+      </p>
+    </section>
+
+    <p class="tc-back"><a href="/">Volver al inicio</a></p>
+  </main>
+</Layout>
+
+<style>
+  .tc {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1c2333;
+    line-height: 1.7;
+  }
+  .tc h1 {
+    color: #10203e;
+    font-size: 1.9rem;
+    margin-bottom: 0.3rem;
+  }
+  .tc-updated {
+    color: #64708c;
+    font-size: 0.85rem;
+    margin-top: 0;
+  }
+  .tc h2 {
+    color: #002e6e;
+    font-size: 1.15rem;
+    margin-top: 2rem;
+  }
+  .tc a {
+    color: #002e6e;
+  }
+  .tc-back {
+    margin-top: 3rem;
+  }
+</style>
